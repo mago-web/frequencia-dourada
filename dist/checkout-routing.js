@@ -3,6 +3,8 @@
   'use strict';
   const checkout = new URL('https://pay.cakto.com.br/qrimjbr');
   const query = new URLSearchParams(location.search);
+  // Modo de visualização manual: permite abrir a página completa no desktop.
+  const manualView = query.get('visualizar') === '1';
   for (const key of ['src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
     if (query.get(key)) checkout.searchParams.set(key, query.get(key));
   }
@@ -13,7 +15,7 @@
   } catch (_) {}
 
   // A mesma URL de compra dos demais CTAs; replace evita um ciclo ao voltar.
-  if (matchMedia('(min-width: 981px) and (hover: hover) and (pointer: fine)').matches) {
+  if (!manualView && matchMedia('(min-width: 981px) and (hover: hover) and (pointer: fine)').matches) {
     location.replace(checkout.href);
     return;
   }

@@ -1,8 +1,8 @@
 # Frequência Dourada
 
-Snapshot da versão 56 publicada da página de vendas, com HTML, CSS, JavaScript, imagens e fontes em `dist/`.
+Snapshot da versão 57 publicada da página de vendas, com HTML, CSS, JavaScript, imagens e fontes em `dist/`.
 
-Para visualizar: `python -m http.server 8000 --directory dist` e abra http://localhost:8000. Em uma tela desktop (a partir de 981 px, com ponteiro fino), a página encaminha ao checkout da Cakto. Use a emulação mobile para visualizar a página de vendas.
+Para visualizar: `python -m http.server 8000 --directory dist` e abra http://localhost:8000. Em uma tela desktop (a partir de 981 px, com ponteiro fino), a página encaminha ao checkout da Cakto. Acrescente `?visualizar=1` ao endereço para abrir a página de vendas no desktop, ou use a emulação mobile.
 
 ## Versão atual
 - Seção de depoimentos removida.
