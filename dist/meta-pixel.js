@@ -1,13 +1,18 @@
 (() => {
   'use strict';
   const pixelId = '1578661216899123';
-  const storageKey = 'fd-marketing-consent-v1';
+  const storageKey = 'fd-marketing-consent-v2';
   const banner = document.querySelector('[data-cookie-banner]');
   const settings = document.querySelector('[data-cookie-settings]');
   if (!banner || !settings) return;
   let started = false;
+  let caktoStarted = false;
   let choice = null;
-  try { choice = localStorage.getItem(storageKey); } catch (_) {}
+  try {
+    choice = localStorage.getItem(storageKey);
+    // Não reaproveitar o aceite anterior: agora há um segundo rastreador.
+    if (!choice && localStorage.getItem('fd-marketing-consent-v1') === 'reject') choice = 'reject';
+  } catch (_) {}
   settings.hidden = false;
 
   function startPixel() {
@@ -37,6 +42,15 @@
     window.fbq('trackSingle', pixelId, 'ViewContent');
   }
 
+  function startCaktoTracker() {
+    if (caktoStarted) return;
+    caktoStarted = true;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://api.cakto.com.br/api/product/checkout/tracker.js';
+    document.body.appendChild(script);
+  }
+
   function updateCheckoutLinks() {
     // Preservar as UTMs existentes. O identificador de clique é opcional
     // e só é encaminhado quando o visitante aceita o rastreamento.
@@ -56,6 +70,7 @@
     if (value === 'accept') {
       if (started && window.fbq) window.fbq('consent', 'grant');
       else startPixel();
+      startCaktoTracker();
     } else if (started && window.fbq) {
       window.fbq('consent', 'revoke');
       // Remover os identificadores first-party da Meta quando presentes.
@@ -64,6 +79,9 @@
       }
     }
     updateCheckoutLinks();
+    // O script externo não fornece aqui um método de desligamento;
+    // recarregar garante que ele não volte a ser executado após a recusa.
+    if (value === 'reject' && caktoStarted) window.location.reload();
   }
 
   for (const button of banner.querySelectorAll('[data-cookie-choice]')) {
@@ -73,7 +91,7 @@
     banner.hidden = false;
     banner.querySelector('button').focus();
   });
-  if (choice === 'accept') startPixel();
+  if (choice === 'accept') { startPixel(); startCaktoTracker(); }
   else if (choice !== 'reject') banner.hidden = false;
   updateCheckoutLinks();
 })();
