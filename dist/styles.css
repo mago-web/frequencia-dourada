@@ -839,3 +839,29 @@ body { font-size: 1.04rem; }
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
+
+/* Escolha de privacidade: não bloqueia a navegação nem o checkout. */
+.cookie-banner[hidden], .cookie-settings[hidden] { display: none !important; }
+.cookie-banner {
+  position: fixed; z-index: 1100; right: 20px; bottom: 20px;
+  width: min(420px, calc(100% - 40px)); padding: 14px 16px;
+  background: #14141a; border: 1px solid rgba(232,200,138,.35);
+  color: #f6efe0; border-radius: 14px; box-shadow: 0 8px 26px #0009;
+  font-size: .875rem; line-height: 1.4;
+}
+.cookie-copy a { color: #e8c88a; text-decoration: underline; }
+.cookie-actions { display: flex; gap: 8px; margin-top: 10px; }
+.cookie-actions button {
+  flex: 1; min-height: 44px; padding: 6px 12px; font: inherit;
+  font-weight: 600; border: 1px solid #e8c88a; color: #e8c88a;
+  border-radius: 8px; background: transparent; cursor: pointer;
+}
+.cookie-actions button[data-cookie-choice="accept"] { color: #18130b; background: #e8c88a; }
+.cookie-settings {
+  background: none; border: 0; color: inherit; font: inherit;
+  padding: 0; min-height: 44px; text-decoration: underline; cursor: pointer;
+}
+@media (max-width: 640px) {
+  .cookie-banner { right: 12px; bottom: 14px; width: calc(100% - 24px); }
+  body:has(.sticky-offer:not([hidden])) .cookie-banner { bottom: 100px; }
+}
