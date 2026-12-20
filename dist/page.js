@@ -23,18 +23,18 @@ for (const link of document.querySelectorAll('[data-checkout]')) {
 
 // Carrossel responsivo: movimento linear, lento e contínuo.
 // O toque, clique ou navegação manual interrompe o autoplay até recarregar.
-(() => {
-  const track = document.querySelector('[data-audience-track]');
+const setupContinuousCarousel = (trackSelector, sectionSelector, dotsSelector, speed) => {
+  const track = document.querySelector(trackSelector);
   if (!track) return;
-  const section = track.closest('.audience-section');
+  const section = track.closest(sectionSelector);
   const cards = Array.from(track.children);
-  const dots = Array.from(section.querySelectorAll('[data-audience-dots] span'));
+  const dots = Array.from(section.querySelectorAll(dotsSelector + ' span'));
   const mobile = matchMedia('(max-width: 640px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const count = cards.length;
   if (count < 2) return;
 
-  const speed = 28; // pixels CSS por segundo, sem aceleração nem intervalos
+  // Velocidade em pixels CSS por segundo, sem aceleração nem intervalos.
   const edge = 4; // clones suficientes para o loop nas telas que exibem três cartões
   let clones = [], slides = cards, positions = [];
   let visible = false, enabled = false, pausedByUser = false, manual = false;
@@ -226,7 +226,9 @@ for (const link of document.querySelectorAll('[data-checkout]')) {
     start();
   }, { passive: true });
   configure();
-})();
+};
+setupContinuousCarousel('[data-audience-track]', '.audience-section', '[data-audience-dots]', 28);
+setupContinuousCarousel('[data-testimonials-track]', '.testimonials-section', '[data-testimonials-dots]', 16);
 
 // Reveal on scroll: somente elementos abaixo da dobra, uma vez por visita.
 // Sem JS ou com movimento reduzido, todo o conteúdo permanece visível.
@@ -249,6 +251,10 @@ for (const link of document.querySelectorAll('[data-checkout]')) {
     '.info-section:not(.audience-section) > h2',
     '.info-section:not(.audience-section) .info-grid > .info-box',
     '.method-action',
+    '.testimonial-intro',
+    '.testimonial-track',
+    '.testimonial-dots',
+    '.testimonial-note',
     '.purchase',
     '.assurance',
     '.faq',
