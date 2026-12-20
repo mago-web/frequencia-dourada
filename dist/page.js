@@ -1,3 +1,20 @@
+// Data local do visitante, atualizada também após a meia-noite.
+const offerDate = document.querySelector('[data-offer-date]');
+if (offerDate) {
+  const time = offerDate.querySelector('time');
+  const updateOfferDate = () => {
+    const now = new Date();
+    time.textContent = now.toLocaleDateString('pt-BR');
+    time.dateTime = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    offerDate.hidden = false;
+  };
+  updateOfferDate();
+  setInterval(updateOfferDate, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateOfferDate();
+  });
+}
+
 const trackingKeys = [
   'src',
   'sck',

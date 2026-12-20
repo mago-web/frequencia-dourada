@@ -827,3 +827,15 @@ body { font-size: 1.04rem; }
 /* Imagens de conversas fornecidas, no mesmo carrossel responsivo. */
 .testimonial-image-card { border: 0; background: transparent; justify-content: flex-start; }
 .testimonial-image-card img { width: 100%; height: auto; aspect-ratio: 800 / 1280; object-fit: contain; object-position: top center; border-radius: 17px; }
+
+/* Aviso de oferta com data local, sem prazo artificial. */
+.offer-banner {
+  background: #b91c1c;
+  color: #fff;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
