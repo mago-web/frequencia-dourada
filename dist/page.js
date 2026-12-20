@@ -245,7 +245,6 @@ const setupContinuousCarousel = (trackSelector, sectionSelector, dotsSelector, s
   configure();
 };
 setupContinuousCarousel('[data-audience-track]', '.audience-section', '[data-audience-dots]', 28);
-setupContinuousCarousel('[data-testimonials-track]', '.testimonials-section', '[data-testimonials-dots]', 24);
 
 // Reveal on scroll: somente elementos abaixo da dobra, uma vez por visita.
 // Sem JS ou com movimento reduzido, todo o conteúdo permanece visível.
@@ -268,10 +267,6 @@ setupContinuousCarousel('[data-testimonials-track]', '.testimonials-section', '[
     '.info-section:not(.audience-section) > h2',
     '.info-section:not(.audience-section) .info-grid > .info-box',
     '.method-action',
-    '.testimonial-intro',
-    '.testimonial-track',
-    '.testimonial-dots',
-    '.testimonial-note',
     '.purchase',
     '.assurance',
     '.faq',
