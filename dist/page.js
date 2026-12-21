@@ -52,7 +52,7 @@ const setupContinuousCarousel = (trackSelector, sectionSelector, dotsSelector, s
   if (count < 2) return;
 
   // Velocidade em pixels CSS por segundo, sem aceleração nem intervalos.
-  const edge = 4; // clones suficientes para o loop nas telas que exibem três cartões
+  const edge = Math.min(4, count); // clones suficientes para o loop, inclusive com apenas dois relatos
   let clones = [], slides = cards, positions = [];
   let visible = false, enabled = false, pausedByUser = false, manual = false;
   let frame = 0, lastTime = 0, x = 0, settle = 0, generation = 0;
@@ -245,6 +245,7 @@ const setupContinuousCarousel = (trackSelector, sectionSelector, dotsSelector, s
   configure();
 };
 setupContinuousCarousel('[data-audience-track]', '.audience-section', '[data-audience-dots]', 28);
+setupContinuousCarousel('[data-feedback-track]', '.feedback-section', '[data-feedback-dots]', 22);
 
 // Reveal on scroll: somente elementos abaixo da dobra, uma vez por visita.
 // Sem JS ou com movimento reduzido, todo o conteúdo permanece visível.
@@ -267,6 +268,8 @@ setupContinuousCarousel('[data-audience-track]', '.audience-section', '[data-aud
     '.info-section:not(.audience-section) > h2',
     '.info-section:not(.audience-section) .info-grid > .info-box',
     '.method-action',
+    '.feedback-section > h2',
+    '.feedback-track',
     '.purchase',
     '.assurance',
     '.faq',

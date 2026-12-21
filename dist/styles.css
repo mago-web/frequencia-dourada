@@ -732,3 +732,52 @@ body { font-size: 1.04rem; }
 .exit-offer p { margin: 0 0 18px; line-height: 1.5; }
 .exit-offer-dismiss { min-height: 44px; width: 100%; color: var(--muted); background: transparent; border: none; font: inherit; text-decoration: underline; cursor: pointer; margin-top: 5px; }
 .exit-offer-dismiss[hidden] { display: none; }
+
+/* Relatos: capturas originais, com recorte visual apenas da área vazia inferior. */
+.feedback-section {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(786px, calc(100vw - 32px));
+  margin: 2.7rem 0 2.3rem;
+}
+.feedback-section h2 {
+  color: var(--gold);
+  font: 700 clamp(1.65rem, 5vw, 2.12rem)/1.2 "Playfair Display", Georgia, serif;
+  margin: 0 auto 1.3rem;
+  text-wrap: balance;
+  padding-inline: 10px;
+}
+.feedback-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: auto;
+  padding: 0 0 8px;
+  cursor: grab;
+}
+.feedback-track::-webkit-scrollbar { display: none; }
+.feedback-track.is-dragging { cursor: grabbing; }
+.feedback-card {
+  flex: 0 0 min(84vw, 360px);
+  margin: 0;
+  border: 1px solid rgba(232,200,138,.35);
+  border-radius: 14px;
+  background: #111;
+  aspect-ratio: 738 / 1160;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.feedback-card img { width: 100%; height: auto; max-width: none; user-select: none; }
+.feedback-dots { display: flex; gap: 9px; justify-content: center; margin-top: 12px; }
+.feedback-dots span { width: 8px; height: 8px; border-radius: 50%; background: #60584c; }
+.feedback-dots .is-active { background: var(--gold); }
+.feedback-note { color: var(--muted); font-size: .8rem; margin-top: 10px; }
+@media (max-width: 640px) {
+  .feedback-track { padding-inline: 5vw; gap: 12px; }
+  .feedback-card { scroll-snap-align: center; }
+  .feedback-section { margin-top: 2rem; }
+}
