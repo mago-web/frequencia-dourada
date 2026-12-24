@@ -658,6 +658,37 @@ body { font-size: 1.04rem; }
   padding: 18px;
 }
 .deliverable h3 { margin-bottom: 7px; }
+
+/* Emblemas dos entregáveis: traço dourado, contraste e leitura compacta. */
+.deliverable .deliverable-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.deliverable-emblem {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(232, 200, 138, .45);
+  border-radius: 14px;
+  color: #e8c88a;
+  background: radial-gradient(ellipse at 25% 10%, #403324 0%, #211c18 55%, #17171a 100%);
+  box-shadow: inset 0 0 0 3px rgba(232, 200, 138, .06), 0 3px 12px rgba(0, 0, 0, .22);
+}
+.deliverable-emblem svg { width: 32px; height: 32px; }
+.deliverable-feature .deliverable-emblem {
+  border-color: rgba(232, 200, 138, .75);
+  box-shadow: inset 0 0 0 3px rgba(232, 200, 138, .09), 0 0 16px rgba(232, 200, 138, .1);
+}
+@media (min-width: 981px) {
+  .deliverable .deliverable-heading { flex-direction: column; align-items: flex-start; gap: 13px; }
+  .deliverable-emblem { width: 60px; height: 60px; border-radius: 16px; }
+  .deliverable-emblem svg { width: 36px; height: 36px; }
+}
+
 .deliverable .activation-subtitle { color: var(--gold); font-weight: 700; margin-bottom: 8px; }
 @media (max-width: 640px) {
   .hero { gap: 10px; padding-top: 20px; }
