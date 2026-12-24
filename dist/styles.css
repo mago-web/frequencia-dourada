@@ -860,3 +860,57 @@ body { font-size: 1.04rem; }
   .feedback-card { scroll-snap-align: center; }
   .feedback-section { margin-top: 2rem; }
 }
+
+/* Apresentação do criador: foto e mensagem, sem interromper o fluxo da oferta. */
+.founder-section {
+  width: min(100%, 40rem);
+  margin: clamp(2.5rem, 6vw, 3.5rem) auto 0;
+}
+.founder-section h2 {
+  margin: 0 0 1.3rem;
+  color: var(--gold);
+  font: 700 clamp(1.65rem, 5vw, 2.05rem)/1.22 var(--serif);
+  text-wrap: balance;
+}
+.founder-profile {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(232, 200, 138, .23);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #201c18, #14141a 60%);
+}
+.founder-portrait {
+  width: min(100%, 224px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 200, 138, .32);
+  object-fit: cover;
+}
+.founder-copy { min-width: 0; text-align: center; }
+.founder-copy h3 { margin: 0 0 .3rem; color: var(--gold); font: 700 1.42rem/1.2 var(--serif); }
+.founder-role { color: var(--ink); font-size: .96rem; line-height: 1.5; font-weight: 600; }
+.founder-copy blockquote { margin: 1rem 0 0; padding: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.65; }
+@media (min-width: 641px) {
+  .founder-profile { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: center; gap: 1.5rem; padding: 1.5rem; }
+  .founder-portrait { width: 100%; }
+  .founder-copy { text-align: left; }
+  .founder-copy h3 { font-size: 1.55rem; }
+}
+
+/* Perfil social na apresentação, discreto e acessível. */
+.founder-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  margin-top: .65rem;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 600;
+}
+.founder-instagram svg { flex: 0 0 auto; }
+.founder-instagram:hover { color: var(--gold-hover); text-decoration: underline; text-underline-offset: 3px; }

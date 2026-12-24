@@ -268,6 +268,8 @@ setupContinuousCarousel('[data-feedback-track]', '.feedback-section', '[data-fee
     '.info-section:not(.audience-section) .info-grid > .info-box',
     '.audio-process > .audio-process-step',
     '.method-action',
+    '.founder-section > h2',
+    '.founder-profile',
     '.feedback-section > h2',
     '.feedback-track',
     '.purchase',
